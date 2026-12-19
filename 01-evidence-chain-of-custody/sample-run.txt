@@ -1,0 +1,23 @@
+# Keys: three throwaway RSA-2048 key pairs generated for this run (not included). Evidence: 4 KiB of random bytes.
+$ ./custody.sh -1 evidence.bin c1_priv.pem custodian1.zip
+$ unzip -Z1 custodian1.zip
+timestamp.txt
+signature.bin
+$ ./custody.sh -2 evidence.bin custodian1.zip c1_pub.pem c2_priv.pem custodian2.zip
+$ ./custody.sh -3 evidence.bin custodian2.zip c2_pub.pem c3_priv.pem custodian3.zip
+(all three hand-offs exited 0)
+
+# Tamper test: one byte appended to the evidence after custodian 1 signed
+$ ./custody.sh -2 evidence.bin custodian1.zip c1_pub.pem c2_priv.pem custodian2b.zip
+ERROR Signature verification failed for custodian 1. This is the custodian 2 step
+(exit 1)
+
+# Wrong-key test: original evidence, but custodian 1 public key offered for custodian 2 signature
+$ ./custody.sh -3 evidence.bin custodian2.zip c1_pub.pem c3_priv.pem custodian3b.zip
+ERROR Signature verification failed for custodian 2. This is the custodian 3 step
+(exit 1)
+
+# Malformed hand-off: a zip with an extra file
+$ ./custody.sh -2 evidence.bin extra.zip c1_pub.pem c2_priv.pem custodian2c.zip
+ERROR Zip file must contain exactly 2 files, found 3
+(exit 1)

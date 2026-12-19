@@ -1,0 +1,31 @@
+# macOS
+.DS_Store
+._*
+~$*
+
+# IDE / editors
+.idea/
+.vscode/
+*.swp
+
+# Build and runtime junk
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+*.dSYM/
+a.out
+*.class
+
+# Secrets and key material (never commit)
+.env
+*.key
+*.priv
+*.pem
+*.asc
+*.gpg
+*.p12
+*.pfx
+credentials*.json
+id_rsa*
+id_dsa*
