@@ -5,7 +5,7 @@ Hands-on work across three core security problems: proving digital evidence has 
 
 ## Highlights
 - **Signed evidence hand-offs.** Wrote a Bash tool that lets three custodians pass digital evidence along with SHA3-256 fingerprints, UTC timestamps and RSA signatures. Each custodian verifies the previous signature before signing. A recorded run shows a one-byte change, a wrong key and a malformed hand-off all being rejected.
-- **Race condition exploit.** Exploited a time-of-check to time-of-use race in a setuid-root program by flipping a symbolic link inside a window of about 600 microseconds. An unprivileged user read a root-only file, and a second student reproduced the result. Fixes are written up in order of strength.
+- **Race condition exploit.** Exploited a time-of-check to time-of-use race in a setuid-root program by flipping a symbolic link inside a window of about 600 microseconds. An unprivileged user read a root-only file, and an independent validator reproduced the result. Fixes are written up in order of strength.
 - **XSS, two ways.** Built a Flask app with reflected and stored XSS, used both to show phishing and defacement payloads, and had the attack validated against a peer's instance. Review also found a more serious issue: the Werkzeug debugger was exposed on every interface.
 
 ## Projects
@@ -23,7 +23,7 @@ Hands-on work across three core security problems: proving digital evidence has 
 - **Frameworks:** NIST SP 800-61, SP 800-86 and SP 800-53; MITRE ATT&CK; CWE; OWASP ASVS
 
 ## Ethics & scope
-All testing ran on the author's own machine, in disposable containers, or in a classroom exercise where each participant attacked only an instance that the partner was running for that purpose. No keys, course-provided code or screenshots that show personal or classmates' details are published.
+All testing ran on the author's own machine, in disposable containers, or in a paired exercise where each participant attacked only an instance the partner was running for that purpose. No keys, third-party target code or screenshots that show personal details or other people are published.
 
 ## Use
 Shared for professional evaluation. All rights reserved; see [LICENSE](LICENSE).

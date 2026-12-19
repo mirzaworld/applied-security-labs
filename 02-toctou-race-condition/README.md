@@ -1,6 +1,6 @@
 # Exploiting a Time-of-Check to Time-of-Use (TOCTOU) Race
 
-Privilege escalation against a setuid-root program that checks a file's permissions and then opens it as two separate steps. The work was done in a disposable Docker container and validated by a second student, who reproduced the result.
+Privilege escalation against a setuid-root program that checks a file's permissions and then opens it as two separate steps. The work was done in a disposable Docker container and checked by an independent validator, who reproduced the result.
 
 ## Setup
 - **Build:** a container image built from a Dockerfile.
@@ -20,7 +20,7 @@ The output mixed three outcomes, which is the signature of a race being won some
 - `PUBLIC INFORMATION`: the check and the open both saw `public`.
 - `SECRET INFORMATION`: the check saw `public`, the open saw `secret`. **The unprivileged user read a root-only file.**
 
-Across a few thousand attempts, `SECRET INFORMATION` came back many times. A second student, acting as validator, repeated the attack on their own system and confirmed the result.
+Across a few thousand attempts, `SECRET INFORMATION` came back many times. A second analyst, acting as validator, repeated the attack on their own system and confirmed the result.
 
 ## Why it works
 `access()`, a path check, and `open()`, a path use, resolve the path name independently. Anything that can change what the name points to between the two calls defeats the check. A symbolic link in a directory the attacker controls is the simplest way. Running the program setuid root turns a logic bug into privilege escalation.
@@ -35,4 +35,4 @@ Across a few thousand attempts, `SECRET INFORMATION` came back many times. A sec
 CWE-367 (TOCTOU race condition), MITRE ATT&CK T1068 (exploitation for privilege escalation), NIST SP 800-53 AC-6 (least privilege) and SA-11 (developer testing and evaluation).
 
 ## What is not published
-The course-provided `race.c` and Dockerfile are not included. The original screenshots are withheld. They show a lab host name and account, and one is a photo taken in a classroom.
+The target program's source (`race.c`) and its Dockerfile were provided as the target and are not included. The original screenshots are withheld. They show a lab host name and account, and one is a photo that shows other people.

@@ -31,7 +31,7 @@ Each signed message is the SHA3-256 digest of the evidence followed by a UTC tim
 - the wrong custodian's public key being rejected;
 - a hand-off zip with an extra file being rejected.
 
-No keys are published. The keys used in the original exercise were generated for it and are not included.
+No keys are published. The keys used in the original exercise are not included.
 
 ## Limits and next improvement
 Each custodian verifies only the custodian immediately before them. Custodian 3 trusts that custodian 2 checked custodian 1. A reviewer at the end therefore has to keep every zip and public key and verify all three links. The next version would hash the previous signature into each new message, so the final signature commits to the whole chain. It would also verify the full chain in one command, and use public keys pinned in advance (or certificates) rather than keys passed on the command line.

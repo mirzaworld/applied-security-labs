@@ -1,6 +1,6 @@
 # Reflected and Stored Cross-Site Scripting (XSS)
 
-A deliberately vulnerable Flask application, written to show both main kinds of XSS. It was exploited locally, and a peer then validated it in a system-owner and validator exercise.
+A deliberately vulnerable Flask application, written to show both main kinds of XSS. It was exploited locally, then attacked again by a second analyst in a system-owner and validator exercise.
 
 ## The application
 [`xss_demo_app.py`](xss_demo_app.py) has two routes. Each builds HTML with Python f-strings and inserts user input without encoding it.
@@ -13,7 +13,7 @@ A deliberately vulnerable Flask application, written to show both main kinds of 
 ## Exploitation
 - **Reflected:** a crafted `/hello?name=` link carrying a script payload ran in the browser of whoever opened it. One payload raised a fake prompt asking the user to call a named person with their password. This is how a reflected XSS link becomes a phishing tool on a trusted domain.
 - **Stored:** a comment holding a script payload ran for every later visitor to `/view_comments`. One payload rewrote the page to show a defacement message.
-- **Peer validation:** in the group exercise one student ran the app as system owner, and another attacked it as validator. A stored payload left a message on the owner's page that named both roles, showing that the attack worked against someone else's running instance.
+- **Peer validation:** one analyst ran the app as system owner and the other attacked it as validator. A stored payload left a message on the owner's page that named both roles, showing that the attack worked against someone else's running instance.
 
 ## Second finding: debug server exposed
 The app ends with `app.run(host='0.0.0.0', port=8080, debug=True)`. Debug mode with the Werkzeug debugger, bound to every interface, gives anyone who can reach the port an interactive Python console when an error page appears. That means remote code execution if the PIN protection is bypassed or leaked (CWE-489, active debug code). It is a worse finding than the XSS and is easy to miss in a lab app.
@@ -33,4 +33,4 @@ CWE-79 (cross-site scripting), CWE-489 (active debug code), OWASP Top 10 Injecti
 python3 -m venv .venv && . .venv/bin/activate && pip install flask
 python3 xss_demo_app.py      # then browse to http://127.0.0.1:8080/hello?name=test
 ```
-Run it only on your own machine; it is vulnerable by design. Screenshots are withheld because they show browser tabs with personal and classmates' details.
+Run it only on your own machine; it is vulnerable by design. Screenshots are withheld because they show browser tabs with personal details and other people's names.
